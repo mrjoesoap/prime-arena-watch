@@ -14,11 +14,11 @@ branch `claude/state`. Never edit `scan.mjs` or this file during a run.
 git fetch origin
 if git ls-remote --exit-code --heads origin claude/state >/dev/null 2>&1; then
   git checkout -B claude/state origin/claude/state
-  git merge --no-edit origin/HEAD || true      # pick up any updated scan.mjs / instructions
+  git merge --no-edit origin/main || true      # pick up any updated scan.mjs / instructions
 else
   git checkout -B claude/state                  # first ever run: starts from the committed baseline
 fi
-git config user.name "Prime Arena Watch"; git config user.email "noreply@example.com"
+git config user.name "Claude"; git config user.email "noreply@anthropic.com"
 ```
 
 ## Step 2 - scan
@@ -50,7 +50,8 @@ Then stop (nothing to commit).
    If the push fails, retry once; if it still fails say so in the run's final message.
 
 ### Exit 20 - scan problems only
-Send a short email, subject `Prime Arena Watch: scan problem`, quoting the problems from `report.md`.
+Send a short email, subject `Prime Arena Watch: scan problem`, quoting every line under SCAN PROBLEMS in
+`report.md` word-for-word (never shorten or paraphrase them - the exact text is needed to diagnose the fault).
 Do not commit anything. (If you can see the same problem was already emailed in the previous run, still send it -
 silence must never be mistaken for "no changes".)
 

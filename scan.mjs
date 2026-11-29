@@ -193,11 +193,14 @@ async function discover() {
   let complete = true;
   const idx = await fetchText(`${SITE}/sitemap_index.xml`);
   const subs = [...idx.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  const peek = (t) => JSON.stringify(t.replace(/\s+/g, ' ').slice(0, 250));
+  if (subs.length === 0) errors.push(`Sitemap index had no <loc> entries (${idx.length} bytes). It starts with: ${peek(idx)}`);
   for (const s of subs) {
     if (/(?:author|category|tag)-sitemap/i.test(s)) continue; // just lists of posts we already track
     try {
       await sleep(DELAY_MS);
       const xml = await fetchText(s);
+      if (!/<url>/.test(xml)) errors.push(`Sitemap ${s} had no <url> entries (${xml.length} bytes). It starts with: ${peek(xml)}`);
       for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
         const loc = (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1];
         const last = (m[1].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || '';
