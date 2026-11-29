@@ -50,7 +50,13 @@ Then stop (nothing to commit).
    If the push fails, retry once; if it still fails say so in the run's final message.
 
 ### Exit 20 - scan problems only
-Send a short email, subject `Prime Arena Watch: scan problem`, quoting every line under SCAN PROBLEMS in
+**First, if the problems mention `BOT-CHALLENGE` (the site's host sometimes shows automated visitors a captcha):**
+do NOT try to get around it. Just wait and try again: run `sleep 100` five times in separate commands (a single
+long command may time out), then run `node scan.mjs` once more and handle that result as normal. Only if the
+second attempt also fails do you send the problem email below. (Never change the scanner's User-Agent, never try
+to solve or bypass a captcha.)
+
+Otherwise send a short email, subject `Prime Arena Watch: scan problem`, quoting every line under SCAN PROBLEMS in
 `report.md` word-for-word (never shorten or paraphrase them - the exact text is needed to diagnose the fault).
 Do not commit anything. (If you can see the same problem was already emailed in the previous run, still send it -
 silence must never be mistaken for "no changes".)

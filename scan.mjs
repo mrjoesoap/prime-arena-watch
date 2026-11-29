@@ -44,17 +44,25 @@ const errors = [];
 async function fetchText(url, tries = 3) {
   let lastErr;
   for (let i = 1; i <= tries; i++) {
+    let blocked = false;
     try {
       const res = await fetch(url, {
         headers: { 'User-Agent': UA, 'Cache-Control': 'no-cache', Accept: 'text/html,application/xml,application/json,*/*' },
         redirect: 'follow',
         signal: AbortSignal.timeout(30000),
       });
+      const body = await res.text();
+      // The site's host (SiteGround) sometimes answers automated visitors with a captcha page instead of the real page.
+      // We never try to solve or sneak past it - we just wait politely and try again later.
+      if (res.status === 429 || /sgcaptcha/i.test(body.slice(0, 3000))) {
+        blocked = true;
+        throw new Error(`the site's bot protection challenged the scanner (HTTP ${res.status}, captcha page) - BOT-CHALLENGE`);
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.text();
+      return body;
     } catch (e) {
       lastErr = e;
-      await sleep(1500 * i);
+      if (i < tries) await sleep(blocked ? 30000 * i : 1500 * i); // 30s, then 60s when challenged
     }
   }
   throw new Error(`${url}: ${lastErr.message}`);
@@ -425,6 +433,6 @@ async function main() {
 
 main().catch(async (e) => {
   console.error('Scanner crashed:', e);
-  await writeFile(path.join(ROOT, 'report.md'), `# Scanner crashed\n\n${String(e.stack || e)}\n`).catch(() => {});
+  await writeFile(path.join(ROOT, 'report.md'), `# Prime Arena scan problem\n\n## SCAN PROBLEMS (1)\n- ${String(e.message || e)}\n`).catch(() => {});
   process.exit(20);
 });
