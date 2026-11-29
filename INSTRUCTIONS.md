@@ -18,7 +18,7 @@ if git ls-remote --exit-code --heads origin claude/state >/dev/null 2>&1; then
 else
   git checkout -B claude/state                  # first ever run: starts from the committed baseline
 fi
-git config user.name "Prime Arena Watch"; git config user.email "noreply@example.com"
+git config user.name "Claude"; git config user.email "noreply@anthropic.com"
 ```
 
 ## Step 2 - scan
