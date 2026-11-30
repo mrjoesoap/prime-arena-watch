@@ -12,9 +12,9 @@ Please enable JavaScript in your browser to complete this form.
 Name *
 First
 Last
+Name Email Message
 Email *
 Message
-Message Name Email
 We will use your details to reply to your enquiry. See our Privacy Policy (→ /privacy-policy) .
 Submit
 [image: submit-spin.svg | Loading]
