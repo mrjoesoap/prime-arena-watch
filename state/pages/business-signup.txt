@@ -34,7 +34,6 @@ Last
 Email *
 Phone *
 Company *
-(Select Legal Which
 Which areas is your organisation primarily interested in engaging with? (Select all that apply) *
 -
 Professional ice hockey only (tickets, hospitality, or sponsorship linked to the hockey team)
@@ -44,6 +43,7 @@ Corporate hospitality across all arena events (concerts, live events, sport)
 Sponsorship opportunities (brand partnerships and visibility)
 -
 Not sure yet, but would like to be kept informed
+apply) you primarily
 Which option would your organisation be most interested in? (Select all that apply) *
 -
 Private suite – exclusive space with private seating for your group
