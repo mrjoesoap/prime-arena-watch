@@ -28,6 +28,7 @@ First
 Last
 Email *
 Phone *
+of the Name
 Which option best describes the type of season tickets you'd be interested in? (Select one) *
 -
 Long-term season tickets – a multi-year commitment (e.g. 5-year season ticket option)
@@ -55,7 +56,6 @@ Would you like to receive more information about hockey tickets and packages as 
 Yes
 -
 No
-like one) the
 Privacy Policy *
 -
 I confirm that I have read and understood the Privacy Policy (→ /privacy-policy) .
