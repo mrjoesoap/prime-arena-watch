@@ -28,7 +28,6 @@ Business sign up
 ## Register to become a part of
 Season Zero for Business
 Please enable JavaScript in your browser to complete this form.
-corporate Which your
 Name *
 First
 Last
@@ -71,6 +70,7 @@ Would you like to receive more information when corporate packages become availa
 Yes
 -
 No
+or become all
 Privacy Policy *
 -
 I confirm that I have read and understood the Privacy Policy (→ /privacy-policy) .
