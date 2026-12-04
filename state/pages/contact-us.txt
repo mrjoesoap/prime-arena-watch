@@ -13,7 +13,7 @@ Name *
 First
 Last
 Email *
-Message Name Email
+Name Message Email
 Message
 We will use your details to reply to your enquiry. See our Privacy Policy (→ /privacy-policy) .
 Submit
