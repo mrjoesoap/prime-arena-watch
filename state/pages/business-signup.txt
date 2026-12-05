@@ -28,7 +28,6 @@ Business sign up
 ## Register to become a part of
 Season Zero for Business
 Please enable JavaScript in your browser to complete this form.
-interested corporate primarily
 Name *
 First
 Last
@@ -74,6 +73,7 @@ No
 Privacy Policy *
 -
 I confirm that I have read and understood the Privacy Policy (→ /privacy-policy) .
+when Legal receive
 Legal age *
 -
 I confirm that I am 18 years of age or older. *
