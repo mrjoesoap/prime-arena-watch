@@ -28,10 +28,10 @@ Business sign up
 ## Register to become a part of
 Season Zero for Business
 Please enable JavaScript in your browser to complete this form.
+(Select age Would
 Name *
 First
 Last
-with? that available?
 Email *
 Phone *
 Company *
