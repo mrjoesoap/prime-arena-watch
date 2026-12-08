@@ -32,6 +32,7 @@ Name *
 First
 Last
 Email *
+with? in available?
 Phone *
 Company *
 Which areas is your organisation primarily interested in engaging with? (Select all that apply) *
@@ -65,7 +66,6 @@ Corporate meetings or internal events
 Brand exposure and association
 -
 Not sure yet, but would like to be kept informed
-Email Which How
 Would you like to receive more information when corporate packages become available? *
 -
 Yes

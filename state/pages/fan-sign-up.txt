@@ -23,10 +23,10 @@ Priority invitations to launch events and fan moments
 Fans sign up
 ## register to become part of the season zero fan list
 Please enable JavaScript in your browser to complete this form.
-be in? season
 Name *
 First
 Last
+in? you'd like
 Email *
 Phone *
 Which option best describes the type of season tickets you'd be interested in? (Select one) *
