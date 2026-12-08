@@ -28,7 +28,6 @@ Business sign up
 ## Register to become a part of
 Season Zero for Business
 Please enable JavaScript in your browser to complete this form.
-(Select age Would
 Name *
 First
 Last
@@ -66,6 +65,7 @@ Corporate meetings or internal events
 Brand exposure and association
 -
 Not sure yet, but would like to be kept informed
+Email Which How
 Would you like to receive more information when corporate packages become available? *
 -
 Yes
