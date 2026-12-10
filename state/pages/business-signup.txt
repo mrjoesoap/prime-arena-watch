@@ -31,7 +31,6 @@ Please enable JavaScript in your browser to complete this form.
 Name *
 First
 Last
-offering? would areas
 Email *
 Phone *
 Company *
@@ -74,6 +73,7 @@ No
 Privacy Policy *
 -
 I confirm that I have read and understood the Privacy Policy (→ /privacy-policy) .
+Company be Name
 Legal age *
 -
 I confirm that I am 18 years of age or older. *
