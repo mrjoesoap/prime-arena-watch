@@ -23,18 +23,25 @@ const SITE = 'https://www.primearenaholdings.com';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const STATE = path.join(ROOT, 'state');
 const PAGES = path.join(STATE, 'pages');
-const UA = 'PrimeArenaWatch/1.0 (personal change monitor; runs twice a day)';
+const UA = 'PrimeArenaWatch/1.0 (personal change monitor; runs once a day)';
 const DELAY_MS = 700; // be polite: under 2 requests per second
 const MAX_DIFF_CHARS = 7000; // per file, keeps the report readable
 
-// Words that make a change "important". Matched against the added/removed text.
+// Words and phrases that hint a change may be big news. Matched as whole words against the added/removed text
+// (so "date" no longer matches "update"). Words that appear on nearly every page of this site - arena, season,
+// venue, cherrywood, league, partner - are deliberately left out: they flagged everything as important.
+// These are only hints for the agent; INSTRUCTIONS.md decides what actually gets [IMPORTANT].
 const KEYWORDS = [
-  'ticket', 'season', 'planning', 'permission', 'venue', 'cherrywood', 'arena', 'signing', 'signed',
-  'roster', 'player', 'coach', 'sponsor', 'partner', 'investor', 'investment', 'funding', 'construction',
-  'opening', 'open date', 'launch', 'date', 'schedule', 'fixture', 'league', 'job', 'career', 'hiring',
-  'price', 'membership', 'jersey', 'merch', 'announce', 'cancel', 'postpone', 'delay', 'approved',
-  'dlr', 'council', 'an bord pleanala', 'planning permission', 'capacity', 'tender', 'contract',
+  'tickets?', 'season tickets?', 'on sale', 'box office', 'prices?', 'membership', 'merch(?:andise)?', 'jersey',
+  'planning (?:permission|application|decision|approval|granted|refused)', 'an (?:bord|coimisi[uú]n) plean[aá]la',
+  'appeal', 'objections?', 'construction', 'break(?:s|ing)? ground', 'groundbreaking', 'sod[- ]turning', 'contractor',
+  'opening (?:date|night|season)', 'open(?:s|ing)? in 20\\d\\d',
+  'sign(?:s|ed|ing|ings)', 'roster', 'head coach', 'coach(?:es)?', 'general manager', 'franchise', 'team name', 'crest',
+  'sponsors?', 'sponsorship', 'naming rights', 'investors?', 'investment', 'funding', 'grants?',
+  'cancel(?:s|led|lation)?', 'postpone(?:s|d|ment)?', 'delay(?:s|ed)?', 'approved', 'refused', 'rejected',
+  'jobs?', 'careers?', 'hiring', 'vacanc(?:y|ies)', 'tender', 'capacity',
 ];
+const KEYWORD_RES = KEYWORDS.map((k) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${k})(?![\\p{L}\\p{N}])`, 'giu'));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const errors = [];
@@ -157,8 +164,22 @@ function bodyToText(html) {
   return { text: out.join('\n'), assets };
 }
 
-function splitPage(html) {
+// WPForms puts a hidden anti-spam decoy ("honeypot") field into every form. Its label is a random jumble of the
+// form's own label words (e.g. "Email Name Message") and it sits at a random spot in the form, both reshuffled on
+// every page load - so without this, all three form pages looked "changed" on every single scan.
+// WPForms hides the decoy with a small inline script that names its id:
+//   '#wpforms-1941-field_5-container { position: absolute !important; ... z-index: -1000 !important; ... }'
+// We collect those ids and drop the matching containers (a label and an input, no nested <div>s) before reading text.
+function stripFormHoneypots(html) {
+  const ids = new Set();
+  for (const m of html.matchAll(/#(wpforms-\d+-field_\d+-container)\s*\{\s*position:\s*absolute\s*!important/gi)) ids.add(m[1]);
   let h = html;
+  for (const id of ids) h = h.replace(new RegExp(`<div\\b[^>]*\\bid=["']${id}["'][^>]*>[\\s\\S]*?<\\/div>`, 'gi'), '');
+  return h;
+}
+
+function splitPage(html) {
+  let h = stripFormHoneypots(html);
   const title = decode(stripTags((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')).replace(/\s+/g, ' ').trim();
   const descTag = (h.match(/<meta\b[^>]*name=["']description["'][^>]*>/i) || [''])[0];
   const desc = decode(attr(descTag, 'content')).trim();
@@ -278,8 +299,15 @@ function cleanDiff(raw) {
 const clip = (s) => (s.length > MAX_DIFF_CHARS ? s.slice(0, MAX_DIFF_CHARS) + '\n…(truncated)' : s);
 
 function keywordHits(rawDiff) {
-  const changed = rawDiff.split('\n').filter((l) => /^[+-][^+-]/.test(l)).join(' ').toLowerCase();
-  return KEYWORDS.filter((k) => changed.includes(k));
+  // added/removed lines only, minus git's "--- a/file" / "+++ b/file" headers (list items like "+- ..." are kept)
+  const changed = rawDiff
+    .split('\n')
+    .filter((l) => /^[+-]/.test(l) && !/^(?:\+\+\+|---) [ab]\//.test(l))
+    .map((l) => l.slice(1))
+    .join('\n');
+  const hits = new Set();
+  for (const re of KEYWORD_RES) for (const m of changed.matchAll(re)) hits.add(m[0].toLowerCase());
+  return [...hits];
 }
 
 function headerOf(rel, firstLine) {
@@ -431,8 +459,13 @@ async function main() {
   process.exit(total > 0 ? 10 : 20);
 }
 
-main().catch(async (e) => {
-  console.error('Scanner crashed:', e);
-  await writeFile(path.join(ROOT, 'report.md'), `# Prime Arena scan problem\n\n## SCAN PROBLEMS (1)\n- ${String(e.message || e)}\n`).catch(() => {});
-  process.exit(20);
-});
+// Run only when started as `node scan.mjs` (the tests import the functions below without scanning anything).
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(async (e) => {
+    console.error('Scanner crashed:', e);
+    await writeFile(path.join(ROOT, 'report.md'), `# Prime Arena scan problem\n\n## SCAN PROBLEMS (1)\n- ${String(e.message || e)}\n`).catch(() => {});
+    process.exit(20);
+  });
+}
+
+export { stripFormHoneypots, splitPage, bodyToText, keywordHits };
