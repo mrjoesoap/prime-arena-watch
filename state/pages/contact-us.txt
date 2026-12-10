@@ -12,7 +12,6 @@ Please enable JavaScript in your browser to complete this form.
 Name *
 First
 Last
-Name Email Message
 Email *
 Message
 We will use your details to reply to your enquiry. See our Privacy Policy (→ /privacy-policy) .

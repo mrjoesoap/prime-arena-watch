@@ -1,0 +1,103 @@
+{
+  "lastSuccess": "2026-12-10T19:14:24Z",
+  "failStreak": 0,
+  "streakStarted": null,
+  "alerted": false,
+  "lastHeartbeatMonth": null,
+  "runs": [
+    {
+      "at": "2026-11-30T07:09:00Z",
+      "ok": true
+    },
+    {
+      "at": "2026-11-30T19:25:47Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-01T07:15:45Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-01T19:15:20Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-02T07:15:20Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-02T19:26:11Z",
+      "ok": false,
+      "problem": "sitemap_index.xml: captcha - BOT-CHALLENGE (old twice-daily setup)"
+    },
+    {
+      "at": "2026-12-03T07:26:03Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-03T19:06:24Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-04T07:15:58Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-04T19:25:05Z",
+      "ok": false,
+      "problem": "sitemap_index.xml: captcha - BOT-CHALLENGE (old twice-daily setup)"
+    },
+    {
+      "at": "2026-12-05T07:25:56Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-05T19:24:21Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-06T07:15:11Z",
+      "ok": false,
+      "problem": "sitemap_index.xml: HTTP 503 (old twice-daily setup)"
+    },
+    {
+      "at": "2026-12-06T19:25:12Z",
+      "ok": false,
+      "problem": "sitemap_index.xml: captcha - BOT-CHALLENGE (old twice-daily setup)"
+    },
+    {
+      "at": "2026-12-07T07:25:07Z",
+      "ok": false,
+      "problem": "sitemap_index.xml: captcha - BOT-CHALLENGE (old twice-daily setup)"
+    },
+    {
+      "at": "2026-12-07T19:24:48Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T07:14:14Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T19:14:19Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-09T07:14:11Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-09T19:15:32Z",
+      "ok": false,
+      "problem": "sitemap_index.xml: The operation was aborted due to timeout (old twice-daily setup)"
+    },
+    {
+      "at": "2026-12-10T07:14:17Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-10T19:14:24Z",
+      "ok": true
+    }
+  ]
+}
