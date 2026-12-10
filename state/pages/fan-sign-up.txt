@@ -26,7 +26,6 @@ Please enable JavaScript in your browser to complete this form.
 Name *
 First
 Last
-hockey all add‑ons?
 Email *
 Phone *
 Which option best describes the type of season tickets you'd be interested in? (Select one) *
@@ -38,6 +37,7 @@ Best-in-house seats – top-tier seats without hospitality for the professional 
 General season tickets for the professional hockey team
 -
 Not sure yet, but I’d like to be kept up to date
+interested following as
 Would you be interested in any of the following experiences or add‑ons? (Select all that apply) *
 -
 Family‑friendly seating or a designated family zone
