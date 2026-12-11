@@ -1,9 +1,9 @@
 {
-  "lastSuccess": "2026-12-10T19:14:24Z",
+  "lastSuccess": "2026-12-11T20:05:16.999Z",
   "failStreak": 0,
   "streakStarted": null,
   "alerted": false,
-  "lastHeartbeatMonth": null,
+  "lastHeartbeatMonth": "2026-12",
   "runs": [
     {
       "at": "2026-11-30T07:09:00Z",
@@ -97,6 +97,10 @@
     },
     {
       "at": "2026-12-10T19:14:24Z",
+      "ok": true
+    },
+    {
+      "at": "2026-12-11T20:05:16.999Z",
       "ok": true
     }
   ]
