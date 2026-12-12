@@ -1,7 +1,7 @@
 {
   "lastSuccess": "2026-12-11T20:05:16.999Z",
-  "failStreak": 0,
-  "streakStarted": null,
+  "failStreak": 1,
+  "streakStarted": "2026-12-12T20:48:18.068Z",
   "alerted": false,
   "lastHeartbeatMonth": "2026-12",
   "runs": [
@@ -102,6 +102,11 @@
     {
       "at": "2026-12-11T20:05:16.999Z",
       "ok": true
+    },
+    {
+      "at": "2026-12-12T20:48:18.068Z",
+      "ok": false,
+      "problem": "https://www.primearenaholdings.com/sitemap_index.xml: the site's bot protection challenged the scanner (HTTP 202, captcha page) - BOT-CHALLENGE"
     }
   ]
 }
